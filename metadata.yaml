@@ -1,0 +1,7 @@
+name: "astrbot_plugin_segment_reply"
+author: "Arona"
+desc: "把 LLM 生成的回复按自定义分隔符切分成多段，首段立即发送，后续段落按照字数自动计算发送间隔（可设上限），可选清除每段末尾的句号。"
+version: "1.0.0"
+repo: ""
+display_name: "自定义分段回复"
+logo_path: ""

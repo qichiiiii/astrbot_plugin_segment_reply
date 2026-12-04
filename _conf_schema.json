@@ -1,0 +1,80 @@
+{
+    "enable": {
+        "description": "启用分段发送",
+        "type": "bool",
+        "default": true,
+        "hint": "关闭后插件不做任何处理，回复按原样整条发出。"
+    },
+    "separators": {
+        "description": "分隔符列表",
+        "type": "list",
+        "default": [
+            "\\n\\n",
+            "\\n"
+        ],
+        "hint": "在任意一个分隔符处切分段落。支持多个分隔符，程序会优先匹配最长的那个。\n换行请写成 \\n，连续换行写成 \\n\\n；也可以填自定义符号，例如 ||| 。"
+    },
+    "keep_separator": {
+        "description": "保留分隔符",
+        "type": "bool",
+        "default": false,
+        "hint": "开启后分隔符会留在上一段的末尾（换行符会被自动清理掉，一般保持关闭即可）。"
+    },
+    "only_llm_result": {
+        "description": "仅处理 LLM 回复",
+        "type": "bool",
+        "default": true,
+        "hint": "开启后只对 AI 生成的回复分段，插件自己的指令回复保持原样。"
+    },
+    "skip_code_block": {
+        "description": "含代码块时跳过分段",
+        "type": "bool",
+        "default": true,
+        "hint": "文本中出现 ``` 代码块标记时整条发送，避免把代码切碎。"
+    },
+    "max_segments": {
+        "description": "最大分段数",
+        "type": "int",
+        "default": 10,
+        "hint": "超过这个段数时，多出来的内容会合并到最后一段，防止刷屏。填 0 表示不限制。"
+    },
+    "strip_trailing_period": {
+        "description": "清除每段末尾的句号",
+        "type": "bool",
+        "default": false,
+        "hint": "开启后会去掉每一段结尾的句号（包括 “…” 这种连续句号）。"
+    },
+    "trailing_chars": {
+        "description": "需要清除的末尾字符",
+        "type": "list",
+        "default": [
+            "。",
+            "."
+        ],
+        "hint": "仅在上面的开关开启时生效。可以自行增删，例如加入 ！ ？ 等。"
+    },
+    "base_delay": {
+        "description": "基础间隔（秒）",
+        "type": "float",
+        "default": 0.4,
+        "hint": "每次发送前的固定等待时间。"
+    },
+    "per_char_delay": {
+        "description": "每字追加间隔（秒）",
+        "type": "float",
+        "default": 0.08,
+        "hint": "按下一段的字数追加等待时间，模拟打字节奏。实际间隔 = 基础间隔 + 字数 × 该值。"
+    },
+    "min_delay": {
+        "description": "最短间隔（秒）",
+        "type": "float",
+        "default": 0.6,
+        "hint": "计算出的间隔低于该值时按该值发送。"
+    },
+    "max_delay": {
+        "description": "最长间隔（秒）",
+        "type": "float",
+        "default": 5.0,
+        "hint": "间隔上限。段落再长也不会等待超过这个时间。"
+    }
+}
